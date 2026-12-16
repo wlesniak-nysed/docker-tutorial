@@ -16,11 +16,17 @@ services:
     develop:
       watch:
         - action: rebuild
-          path: .
+          path: ./src
+        - action: rebuild
+          path: ./frontend/src
+        - action: rebuild
+          path: ./build.gradle
 
     environment:
       # Override the H2 path to ensure it points to our mounted volume
       - SPRING_DATASOURCE_URL=jdbc:h2:file:/data/tutorialdb
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=password
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
 
     volumes:
