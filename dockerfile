@@ -42,7 +42,7 @@ RUN java -Djarmode=layertools -jar app.jar extract --destination extracted
 
 # Stage 6: The "Debugger" version
 FROM extract AS development
-WORKDIR /build
+WORKDIR /app
 RUN cp -r /build/extracted/dependencies/. ./
 RUN cp -r /build/extracted/spring-boot-loader/. ./
 RUN cp -r /build/extracted/snapshot-dependencies/. ./
