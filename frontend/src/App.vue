@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import Home from './views/Home.vue';
+import Header from './components/Header.vue';
+import Footer from './components/Footer.vue';
 </script>
 
 <template>
-  <header>
-    uhhhhhhh
-  </header>
-
-  <main>
-    <Home />
-  </main>
+  <Header />
+  <div class="flex-grow-1 hero-content pt-5">
+    <router-view />
+  </div>
+  <Footer />
 </template>
 
+<style>
+@import url("https://eservices.nysed.gov/nysed-assets/stylesheets/4.x/nysed-bootstrap.css");
+</style>
 <style scoped>
 main {
-  display: flex;
-  flex-flow: row wrap;
+  margin: 0 auto;
 }
 </style>

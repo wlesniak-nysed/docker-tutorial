@@ -28,8 +28,8 @@ RUN npm run build
 FROM deps AS package
 WORKDIR /build
 # Copy the compiled Vue files from Stage 1 into Spring's static resources
-COPY --from=frontend-build /frontend/dist ./src/main/resources/static
 COPY src/ ./src/
+COPY --from=frontend-build /frontend/dist ./src/main/resources/static
 # buildVue/copyVueToSpring steps are being skipped since they're already built in step 1;
 # (why not remove these steps then?) they're left in the build scripts for local builds
 RUN ./gradlew bootJar -x buildVue -x copyVueToSpring --no-daemon
@@ -42,7 +42,7 @@ RUN java -Djarmode=layertools -jar app.jar extract --destination extracted
 
 # Stage 6: The "Debugger" version
 FROM extract AS development
-WORKDIR /build
+WORKDIR /app
 RUN cp -r /build/extracted/dependencies/. ./
 RUN cp -r /build/extracted/spring-boot-loader/. ./
 RUN cp -r /build/extracted/snapshot-dependencies/. ./
